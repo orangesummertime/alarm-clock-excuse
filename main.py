@@ -16,6 +16,9 @@ LINE = (
 
 
 def main() -> None:
+    # Fail fast if the line ever breaks the bounty gate (1-100 chars).
+    if not 1 <= len(LINE) <= 100 or not LINE.strip():
+        raise ValueError(f"entry line must be 1-100 non-blank chars, got {len(LINE)}")
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as f:
